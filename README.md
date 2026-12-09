@@ -31,7 +31,7 @@ with 32 active elements, 91 scan lines. DMAS uses RF sampled at 8·f0 = 60.8 MHz
 | 2 | Delays, DAS, image chain, DAS baseline | done |
 | 3 | DMAS and its band-pass filter, comparison with DAS, elements sweep, run time | done |
 | 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | delivered (`scripts/stage4_contrast_noise/`, `results/stage4/`) |
-| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | open (`scripts/stage5_depth_tgc/`) |
+| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | code delivered (`scripts/stage5_depth_tgc/`, `run_all.m`); not yet run in MATLAB |
 
 ## Quick start
 
@@ -45,6 +45,8 @@ make_noisy_fs8     % first time only: builds the noisy _fs8 datasets from the cl
 test_metrics       % Stage 1 tests
 test_dmas          % Stage 3 tests
 test_contrast      % Stage 4 tests
+test_stage5        % Stage 5 tests + acceptance check of Stages 1-4
+run_all            % reproduces every result, figure and table (see the header of run_all.m)
 ```
 
 ## Folder structure
@@ -54,7 +56,8 @@ test_contrast      % Stage 4 tests
 | `must/` | MUST toolbox by D. Garcia (third party, LGPL-3.0-or-later, unchanged) |
 | `src/` | project functions: `simulation/`, `beamforming/`, `metrics/`, `utils/` |
 | `scripts/` | stage scripts `stage1_data/` ... `stage5_depth_tgc/`, and `report/` |
-| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas` |
+| `run_all.m` | master script: runs the whole chain and reproduces every figure and table |
+| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas`, `test_contrast`, `test_stage5` |
 | `data/` | RF datasets (large, **not in git**); only `timing.mat` and `targets_cysts.mat` are tracked |
 | `results/` | saved results of each stage (`stageN/`) |
 | `figures/` | figures of each stage (`stageN/`) and the report figures (`report/`) |

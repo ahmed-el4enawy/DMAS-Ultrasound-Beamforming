@@ -1,4 +1,6 @@
-# Stage 5 (Member 5): depth study, TGC, master script - TO DO
-Put the Stage 5 scripts here (e.g. `run_stage5.m`, `apply_tgc.m`) and `run_all.m` in the project root.
-Save with `out_path('results','stage5',...)` and `out_path('figures','stage5',...)`.
-Tasks: see START_HERE.md section 6 and docs/STUDY_GUIDE.md (section on Member 5).
+# Stage 5 (Member 5): depth study, TGC, summary
+`run_stage5.m` (depth study with and without TGC), `validate_tgc.m` (TGC curves on unseen targets) and
+`make_summary.m` (DMAS vs DAS summary table). Functions: `src/beamforming/tgc_curve.m`, `tgc_gain_at.m`,
+`src/metrics/compute_metrics.m`, `peak_amplitude.m`. Test: `tests/test_stage5.m`. Master script: `run_all.m`
+in the project root. Results go to `results/stage5/` and `figures/stage5/`.
+Hand-over notes: `docs/README_stage5.md`.

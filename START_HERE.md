@@ -1,7 +1,8 @@
 # START HERE: DMAS beamforming project (SBE 4120)
 
 Simulation study: Delay Multiply and Sum (DMAS) vs Delay and Sum (DAS) beamforming,
-MATLAB + MUST toolbox. Stages 1-4 are delivered; Stage 5 is open.
+MATLAB + MUST toolbox. Stages 1-5 are delivered (Stage 5 code is untested until `test_stage5` and `run_all` have been run).
+One command runs everything: `run_all` (see its header for the options).
 
 Full explanation of the whole project (for the oral discussion): `docs/STUDY_GUIDE.md`.
 
@@ -25,19 +26,22 @@ test_dmas              % Stage 3 tests  -> every line ends in PASS
 | `setup_project.m` | adds the paths, run first | - |
 | `must/` | MUST toolbox (simus, getparam, pfield, ...), third party, do not edit | D. Garcia |
 | `src/simulation/` | `make_param`, `make_phantoms`, `generate_rf`, `add_noise` | Member 1 |
-| `src/beamforming/` | `delay_channels`, `das_beamform`, `make_bmode` | Member 2 |
+| `src/beamforming/` | `delay_channels`, `das_beamform`, `make_bmode` (optional `tgc_gain` input added by Member 5) | Member 2 |
+| | `tgc_curve`, `tgc_gain_at` | Member 5 |
 | | `dmas_beamform`, `dmas_filter`, `dmas_slow`, `select_channels`, `beamform_phantom` | Member 3 |
 | `src/metrics/` | `fwhm`, `sidelobe_level`, `noise_floor`, `lateral_profile` | Member 1 |
 | | `width_at`, `sidelobe_level_ml` | Member 3 |
 | | `make_roi`, `cnr`, `contrast_ratio` | Member 4 |
+| | `compute_metrics`, `peak_amplitude` | Member 5 |
 | `src/utils/` | `proj_path`, `out_path` (paths relative to the project root) | - |
 | `scripts/stage1_data/` | `make_datasets` (4 fc), `make_datasets_fs8`, `make_noisy_fs8` (8 fc) | Members 1, 3 |
 | `scripts/stage2_das/` | `run_stage2` (DAS baseline) | Member 2 |
 | `scripts/stage3_dmas/` | `run_stage3`, `time_dmas_vs_das`, `compare_sampling` | Member 3 |
 | `scripts/stage4_contrast_noise/` | `run_stage4` (CNR, CR, speckle statistics, noise sweep) | Member 4 |
-| `scripts/stage5_depth_tgc/` | **to do**: depth study, TGC, `run_all` | Member 5 |
+| `scripts/stage5_depth_tgc/` | `run_stage5` (depth study, TGC), `validate_tgc`, `make_summary` | Member 5 |
+| `run_all.m` | master script: datasets, tests, Stages 2-5, report figures, summary | Member 5 |
 | `scripts/report/` | `make_report_figures` (print figures -> `figures/report/`) | Member 3 |
-| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas`, `test_contrast` | Members 1, 3, 4 |
+| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas`, `test_contrast`, `test_stage5` | Members 1, 3, 4, 5 |
 | `data/` | RF datasets (`.mat`, large, not in the code folders) | Members 1, 3 |
 | `results/stageN/` | saved results (`.mat`, `.csv`) of each stage | all |
 | `figures/stageN/` | figures of each stage (`.png`); `figures/report/` = proposal figures | all |
@@ -81,9 +85,15 @@ R = load(proj_path('results','stage3','results_dmas_phantomA.mat'));   % R.BA = 
 - Settings: f-number 1.5, Hann, 128 channels, 60 dB. Save to `results/stage4`, `figures/stage4`.
 
 ## 6. Stage 5 (Member 5): depth, TGC and the master script
-- Peak amplitude of the 5 point targets against depth, DAS vs DMAS (DMAS darkens away from the 30 mm focus).
-- TGC curve that equalizes the targets within 1 dB; metrics vs depth with and without TGC.
-- `run_all.m`: reproduces every table and figure. Final report, abstract, conclusion.
+Delivered: see `docs/README_stage5.md` (how to run, outputs, design decisions).
+```matlab
+test_stage5       % acceptance check of Stages 1-4 + Stage 5 tests
+run_stage5        % TGC curves (one per method), depth study with and without TGC, validation
+make_summary      % DMAS vs DAS change for every metric and experiment -> results/stage5/summary_dmas_vs_das.csv
+run_all           % everything in order
+```
+- TGC uses the optional `tgc_gain` input of `make_bmode` (off by default). It does not change widths (FWHM, W20, W40).
+- Still to do after the first full run: final report, abstract, conclusion, presentation (draft: `docs/report_stage5.md`).
 
 ## 7. Rules for the shared Drive
 - Do not overwrite or delete other members' files; new files go into your stage folders.
