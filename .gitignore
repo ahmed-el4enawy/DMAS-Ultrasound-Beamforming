@@ -7,6 +7,12 @@
 # tracked on purpose.
 # ---------------------------------------------------------------------------
 data/phantom*.mat
+data/*_fs8.mat
+
+# Archives of the project / member packages (e.g. dmas_project.zip, member3.zip)
+*.zip
+*.7z
+*.rar
 
 # ---------------------------------------------------------------------------
 # MATLAB

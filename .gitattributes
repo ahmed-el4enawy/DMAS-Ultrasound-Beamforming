@@ -1,0 +1,14 @@
+# Normalise line endings for text files
+* text=auto
+
+# MATLAB sources and docs are text
+*.m   text
+*.md  text
+*.txt text
+
+# Binary files: never convert or diff
+*.mat binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
