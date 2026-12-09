@@ -31,7 +31,10 @@ with 32 active elements, 91 scan lines. DMAS uses RF sampled at 8·f0 = 60.8 MHz
 | 2 | Delays, DAS, image chain, DAS baseline | done |
 | 3 | DMAS and its band-pass filter, comparison with DAS, elements sweep, run time | done |
 | 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | delivered (`scripts/stage4_contrast_noise/`, `results/stage4/`) |
-| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | code delivered (`scripts/stage5_depth_tgc/`, `run_all.m`); not yet run in MATLAB |
+| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | run in MATLAB R2024b on 2026-12-09: `test_stage5` and `run_stage5`, `run_elements_contrast`, `make_summary` pass (results in `results/stage5/`). The TGC check on unseen targets (15-45 mm) leaves a 2.3-2.5 dB peak spread against the 1 dB limit. `run_all` has not been run end to end |
+
+Comparison with the paper (Matrone et al. 2015): `docs/comparison_with_paper.md`; the paper's own setup is
+re-created by `scripts/report/run_paper_replication.m` (results in `results/paper_comparison/`).
 
 ## Quick start
 

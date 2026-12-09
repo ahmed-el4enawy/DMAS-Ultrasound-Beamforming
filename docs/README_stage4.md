@@ -22,8 +22,9 @@ Run order: `test_contrast` (all lines PASS) -> `run_stage4` (needs Stage 3 funct
 | `figures/stage4/*.png` | the four figures listed above |
 
 These two `.mat` files were produced after the last edit of `run_stage4.m` and have different names from the
-files the script writes (`results_cyst.mat`, `results_noise.mat`). Their variables have not been checked against
-the script yet; Stage 5 should confirm which files hold the final numbers.
+files the script writes (`results_cyst.mat`, `results_noise.mat`). Checked on 2026-12-09: `stage4_metrics_verified.mat`
+has the same variables as `results_noise.mat` and was made with `use_fs8 = false` (4 fc data, x2 upsampling). Re-running
+`run_stage4` on the 8 fc data reproduces its numbers (clean FWHM 0.677 / 0.417 mm; cyst 1: CNR within 0.04, CR within 1.3 dB at every noise level).
 
 ## Known problems
 - Not filled in by the author.

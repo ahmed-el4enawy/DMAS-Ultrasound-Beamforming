@@ -1,7 +1,9 @@
 # START HERE: DMAS beamforming project (SBE 4120)
 
 Simulation study: Delay Multiply and Sum (DMAS) vs Delay and Sum (DAS) beamforming,
-MATLAB + MUST toolbox. Stages 1-5 are delivered (Stage 5 code is untested until `test_stage5` and `run_all` have been run).
+MATLAB + MUST toolbox. Stages 1-5 are delivered. All four test scripts pass and `run_stage4`, `run_stage5`, `run_elements_contrast` and
+`make_summary` have been run in MATLAB R2024b (2026-12-09); `run_all` has not been run end to end yet.
+Comparison with the paper: `docs/comparison_with_paper.md`.
 One command runs everything: `run_all` (see its header for the options).
 
 Full explanation of the whole project (for the oral discussion): `docs/STUDY_GUIDE.md`.
@@ -94,7 +96,7 @@ make_summary      % DMAS vs DAS change for every metric and experiment -> result
 run_all           % everything in order
 ```
 - TGC uses the optional `tgc_gain` input of `make_bmode` (off by default). It does not change widths (FWHM, W20, W40).
-- Still to do after the first full run: final report, abstract, conclusion, presentation (draft: `docs/report_stage5.md`).
+- First full run done (2026-12-09). Open: the TGC validation on unseen targets (2.3-2.5 dB spread, limit 1 dB), `run_all` end to end, final report, abstract, conclusion, presentation (draft: `docs/report_stage5.md`).
 
 ## 7. Rules for the shared Drive
 - Do not overwrite or delete other members' files; new files go into your stage folders.
