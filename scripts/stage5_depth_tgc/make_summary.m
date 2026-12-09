@@ -37,7 +37,7 @@ if exist(f,'file')
     E = load(f,'Nsweep','FWHM','DIP','TIME');
     for k = 1:numel(E.Nsweep)
         e = 'Number of channels (Phantom A)'; c = sprintf('N = %d',E.Nsweep(k));
-        rows = addrow(rows,e,c,'mean FWHM (mm)',mean(E.FWHM(:,k,1)),mean(E.FWHM(:,k,2)),'pct');
+        rows = addrow(rows,e,c,'mean FWHM (mm)',fin(E.FWHM(:,k,1)),fin(E.FWHM(:,k,2)),'pct');
         rows = addrow(rows,e,c,'lateral pair dip (dB)',E.DIP(k,1),E.DIP(k,2),'dB');
     end
 else, warning('make_summary: %s not found (run run_stage3).',f); end
@@ -74,8 +74,8 @@ if exist(f,'file')
     for li = 1:numel(N.snr_label)
         if strcmp(N.snr_label{li},'clean'), c = 'clean'; else, c = ['SNR ' N.snr_label{li} ' dB']; end
         a = N.resA{li,1}; d = N.resA{li,2};
-        rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean FWHM (mm)',mean(a(:,1)),mean(d(:,1)),'pct');
-        rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean noise floor (dB)',mean(a(:,3)),mean(d(:,3)),'dB');
+        rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean FWHM (mm)',fin(a(:,1)),fin(d(:,1)),'pct');
+        rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean noise floor (dB)',fin(a(:,3)),fin(d(:,3)),'dB');
         for k = 1:size(N.resB{li,1},1)
             a = N.resB{li,1}(k,:); d = N.resB{li,2}(k,:);
             e = sprintf('Contrast (Phantom B, cyst %d)',k);

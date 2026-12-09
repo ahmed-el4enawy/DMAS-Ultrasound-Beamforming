@@ -30,14 +30,14 @@ across the cyst and its background ring.
   against depth: [ ] dB between 12 and 55 mm without TGC, [ ] dB with TGC (`figures/stage5/speckle_vs_depth.png`).
 
 Figures: `figures/stage5/tgc_curves.png`, `depth_amplitude.png`, `depth_metrics.png`, `phantomB_tgc.png`,
-`speckle_vs_depth.png`, `tgc_validation.png`.
+`speckle_vs_depth.png`, `tgc_validation.png`, `elements_contrast.png`.
 
 ## Summary of results
 Table: `results/stage5/summary_dmas_vs_das.csv` (change of DMAS relative to DAS in percent or dB, for every metric and
 experiment: point targets at 128 and 64 channels, number of channels, run time, noise sweep, contrast, depth).
 - Main lobe (FWHM, W20, W40): [ ] % narrower at 128 channels, [ ] % at 64 channels.
 - Sidelobes and lateral pair dip: [ ] dB, [ ] dB.
-- Contrast (CNR, CR) and the noise sweep: [ ].
+- Contrast (CNR, CR) against the number of channels (`elements_contrast.csv`) and the noise sweep: [ ].
 - Cost: pair-wise DMAS [ ] times DAS at 128 channels; the equivalent O(N) form [ ] times.
 
 ## Abstract and conclusion (to write with the final numbers)

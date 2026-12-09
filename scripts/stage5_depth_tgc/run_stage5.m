@@ -128,14 +128,14 @@ for i = 1:nb
 end
 end
 
-function c = colors(), c.das = [0 0.447 0.741]; c.dmas = [0.85 0.325 0.098]; end
+function c = plot_colors(), c.das = [0 0.447 0.741]; c.dmas = [0.85 0.325 0.098]; end
 
 function save_fig(fig,name)
 exportgraphics(fig,out_path('figures','stage5',name),'Resolution',150); close(fig);
 end
 
 function fig_tgc_curves(Cdas,Cdmas)
-c = colors(); fig = figure('Position',[100 100 900 380]); tiledlayout(1,2,'TileSpacing','compact');
+c = plot_colors(); fig = figure('Position',[100 100 900 380]); tiledlayout(1,2,'TileSpacing','compact');
 zz = linspace(Cdas.tz_mm(1),Cdas.tz_mm(end),200);
 nexttile; hold on
 plot(zz,-20*log10(tgc_gain_at(Cdas,zz)),'-','Color',c.das,'LineWidth',1.4,'DisplayName','DAS');
@@ -155,12 +155,12 @@ save_fig(fig,'tgc_curves.png');
 end
 
 function fig_depth_amplitude(TA,tz)
-c = colors(); fig = figure('Position',[100 100 700 420]); hold on
+c = plot_colors(); fig = figure('Position',[100 100 700 420]); hold on
 for m = ["DAS" "DMAS"]
     col = c.(lower(char(m)));
     for t = [false true]
         sel = TA.Method==m & TA.TGC==t; y = TA.Peak_dB(sel); y = y - y(tz==30);
-        if t, plot(tz,y,'--s','Color',col,'LineWidth',1.3,'DisplayName',char(m)+" + TGC");
+        if t, plot(tz,y,'--s','Color',col,'LineWidth',1.3,'DisplayName',m + " + TGC");
         else, plot(tz,y,'-o','Color',col,'LineWidth',1.3,'DisplayName',char(m)); end
     end
 end
@@ -171,7 +171,7 @@ save_fig(fig,'depth_amplitude.png');
 end
 
 function fig_depth_metrics(TA,tz)
-c = colors(); fig = figure('Position',[100 100 1000 650]); tiledlayout(2,2,'TileSpacing','compact');
+c = plot_colors(); fig = figure('Position',[100 100 1000 650]); tiledlayout(2,2,'TileSpacing','compact');
 cols = {'FWHM_mm','FWHM (mm)'; 'W20_mm','Width at -20 dB (mm)'; 'SLL_dB','Sidelobe level (dB)'; 'NF_dB','Noise floor (dB)'};
 for q = 1:4
     nexttile; hold on
@@ -179,7 +179,7 @@ for q = 1:4
         col = c.(lower(char(m)));
         y0 = TA.(cols{q,1})(TA.Method==m & ~TA.TGC); y1 = TA.(cols{q,1})(TA.Method==m & TA.TGC);
         plot(tz,y0,'-o','Color',col,'LineWidth',1.3,'DisplayName',char(m));
-        plot(tz,y1,'x','Color',col,'MarkerSize',10,'LineWidth',1.3,'DisplayName',char(m)+" + TGC");
+        plot(tz,y1,'x','Color',col,'MarkerSize',10,'LineWidth',1.3,'DisplayName',m + " + TGC");
     end
     grid on; xlabel('Target depth (mm)'); ylabel(cols{q,2}); title(cols{q,2});
     if q == 1, legend('Location','north'); end
@@ -201,7 +201,7 @@ save_fig(fig,'phantomB_tgc.png');
 end
 
 function fig_speckle(sp)
-c = colors(); fig = figure('Position',[100 100 700 420]); hold on
+c = plot_colors(); fig = figure('Position',[100 100 700 420]); hold on
 plot(sp.z_mm,sp.das0,'-o','Color',c.das,'LineWidth',1.3,'DisplayName','DAS');
 plot(sp.z_mm,sp.das1,'--o','Color',c.das,'LineWidth',1.3,'DisplayName','DAS + TGC');
 plot(sp.z_mm,sp.dmas0,'-s','Color',c.dmas,'LineWidth',1.3,'DisplayName','DMAS');
@@ -212,7 +212,7 @@ save_fig(fig,'speckle_vs_depth.png');
 end
 
 function fig_validation(V)
-c = colors(); fig = figure('Position',[100 100 700 400]); hold on
+c = plot_colors(); fig = figure('Position',[100 100 700 400]); hold on
 plot(V.depths_mm,V.das.amp_dB_before,'-o','Color',c.das,'LineWidth',1.3,'DisplayName','DAS');
 plot(V.depths_mm,V.das.amp_dB_after,'--o','Color',c.das,'LineWidth',1.3,'DisplayName','DAS + TGC');
 plot(V.depths_mm,V.dmas.amp_dB_before,'-s','Color',c.dmas,'LineWidth',1.3,'DisplayName','DMAS');

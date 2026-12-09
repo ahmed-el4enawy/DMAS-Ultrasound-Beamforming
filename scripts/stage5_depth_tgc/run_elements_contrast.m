@@ -24,14 +24,15 @@ fprintf('Phantom B, channels %s: beamforming %d x %d pixels...\n', mat2str(o.Nli
 out = beamform_phantom(S, z, o.fnum, o.apod, o.Nlist);
 clear S
 
-Tc = table();
+parts = cell(1,numel(o.Nlist));
 for k = 1:numel(o.Nlist)
     Bd = make_bmode(out(k).das, param.xl, z, o.dr);
     Bm = make_bmode(dmas_filter(out(k).dmas, fs_img, param.fc, o.band), param.xl, z, o.dr);
     T  = compute_metrics(Bd, Bm, 'B');                                 % 4 rows: 2 cysts x (DAS, DMAS)
     T  = [table(repmat(o.Nlist(k),height(T),1),'VariableNames',{'N'}), T(:,{'Target','Method','CNR','CR_dB'})];
-    Tc = [Tc; T]; %#ok<AGROW>
+    parts{k} = T;
 end
+Tc = vertcat(parts{:});
 disp(Tc);
 settings = struct('Nlist',o.Nlist,'fnum',o.fnum,'apod',o.apod,'dr',o.dr,'band',o.band);
 save(out_path('results','stage5','results_elements_contrast.mat'),'Tc','settings');
