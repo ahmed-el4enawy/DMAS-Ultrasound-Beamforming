@@ -12,7 +12,12 @@ function R = run_elements_contrast(varargin)
 % Output: results/stage5/results_elements_contrast.mat (+ .csv), figures/stage5/elements_contrast.png
 % Run time: a few minutes (the pair-wise DMAS is run once for each channel count).
 o = struct('Nlist',[32 64 96 128],'fnum',1.5,'apod','hann','dr',60,'band',[0.5 2.5]);
-for k = 1:2:numel(varargin), o.(varargin{k}) = varargin{k+1}; end
+f3 = proj_path('results','stage3','results_dmas_phantomA.mat');       % use the Stage 3 settings if present
+if exist(f3,'file')
+    s3 = load(f3,'settings'); s3 = s3.settings;
+    o.fnum = s3.fnum; o.apod = s3.apod; o.dr = s3.dr; o.band = s3.band;
+end
+for k = 1:2:numel(varargin), o.(varargin{k}) = varargin{k+1}; end    % explicit options win
 
 src = proj_path('data','phantomB_clean_fs8.mat');
 if ~exist(src,'file')

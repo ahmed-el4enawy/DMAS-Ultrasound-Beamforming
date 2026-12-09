@@ -1,7 +1,7 @@
 function V = validate_tgc(Cdas,Cdmas,varargin)
 % VALIDATE_TGC  Check the TGC curves on point targets they were NOT fitted on.
 %   V = validate_tgc(Cdas,Cdmas)
-%   V = validate_tgc(Cdas,Cdmas,'depths_mm',[15 25 35 45],'band',[0.5 2.5],'fnum',1.5,'dr',60)
+%   V = validate_tgc(Cdas,Cdmas,'depths_mm',[15 25 35 45],'band',[0.5 2.5],'fnum',1.5,'apod','hann','dr',60)
 %
 % A new Phantom with on-axis point targets at 15, 25, 35 and 45 mm is simulated with generate_rf
 % (same probe, 8*fc sampling and time calibration as data/phantomA_clean_fs8.mat), beamformed with
@@ -11,7 +11,7 @@ function V = validate_tgc(Cdas,Cdmas,varargin)
 %
 % V fields: depths_mm, and for 'das' and 'dmas': amp_dB_before, amp_dB_after (peak amplitude of each
 % target, dB re the first target), spread_before_dB, spread_after_dB, pass; V.pass is true if both pass.
-o = struct('depths_mm',[15 25 35 45],'band',[0.5 2.5],'fnum',1.5,'dr',60,'tol_dB',1);
+o = struct('depths_mm',[15 25 35 45],'band',[0.5 2.5],'fnum',1.5,'apod','hann','dr',60,'tol_dB',1);
 for k = 1:2:numel(varargin), o.(varargin{k}) = varargin{k+1}; end
 
 S0 = load(proj_path('data','phantomA_clean_fs8.mat'),'param'); param = S0.param;
@@ -22,14 +22,14 @@ fprintf('  simulated in %.1f s\n', toc);
 S = struct('rf',rf,'t',t,'param',param);
 
 fs_img = param.fs; dz = param.c/(2*fs_img); z = (5e-3:dz:55e-3).';
-out = beamform_phantom(S, z, o.fnum, 'hann', 128);
+out = beamform_phantom(S, z, o.fnum, o.apod, 128);
 raw = struct('das',out.das, 'dmas',dmas_filter(out.dmas,fs_img,param.fc,o.band));
 C   = struct('das',Cdas, 'dmas',Cdmas);
 
 V = struct('depths_mm',d,'tol_dB',o.tol_dB);
 names = {'das','dmas'};
 for m = 1:2
-    nm = names{m};
+    nm = names{m}; r = struct();
     B0 = make_bmode(raw.(nm), param.xl, z, o.dr);
     B1 = make_bmode(raw.(nm), param.xl, z, o.dr, 1, C.(nm));
     a0 = 20*log10(peak_amplitude(B0,d)); a1 = 20*log10(peak_amplitude(B1,d));

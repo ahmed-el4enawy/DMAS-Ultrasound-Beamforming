@@ -75,6 +75,7 @@ if exist(f,'file')
         if strcmp(N.snr_label{li},'clean'), c = 'clean'; else, c = ['SNR ' N.snr_label{li} ' dB']; end
         a = N.resA{li,1}; d = N.resA{li,2};
         rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean FWHM (mm)',fin(a(:,1)),fin(d(:,1)),'pct');
+        rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean SLL (dB)',fin(a(:,2)),fin(d(:,2)),'dB');
         rows = addrow(rows,'Noise sweep (Phantom A)',c,'mean noise floor (dB)',fin(a(:,3)),fin(d(:,3)),'dB');
         for k = 1:size(N.resB{li,1},1)
             a = N.resB{li,1}(k,:); d = N.resB{li,2}(k,:);
@@ -91,11 +92,14 @@ if exist(f,'file')
     D = load(f,'TA','TB');
     t0 = D.TA(~D.TA.TGC,:); tz = unique(t0.Target).';
     for z = tz
-        a = t0.Peak_dB(t0.Target==z & t0.Method=="DAS"); d = t0.Peak_dB(t0.Target==z & t0.Method=="DMAS");
-        rows = addrow(rows,'Depth study (Phantom A, no TGC)',sprintf('z = %g mm',z),'peak amplitude (dB re max)',a,d,'dB');
+        sa = t0(t0.Target==z & t0.Method=="DAS",:); sd = t0(t0.Target==z & t0.Method=="DMAS",:);
+        e = 'Depth study (Phantom A, no TGC)'; c = sprintf('z = %g mm',z);
+        rows = addrow(rows,e,c,'FWHM (mm)',sa.FWHM_mm,sd.FWHM_mm,'pct');
+        rows = addrow(rows,e,c,'SLL (dB)',sa.SLL_dB,sd.SLL_dB,'dB');
+        rows = addrow(rows,e,c,'peak amplitude (dB re image max)',sa.Peak_dB,sd.Peak_dB,'dB');
     end
     for t = [false true]
-        for k = 1:2
+        for k = unique(D.TB.Target).'
             s = D.TB(D.TB.Target==k & D.TB.TGC==t,:);
             c = 'no TGC'; if t, c = 'with TGC'; end
             e = sprintf('Depth study (Phantom B, cyst %d)',k);
@@ -112,6 +116,8 @@ save(out_path('results','stage5','summary_dmas_vs_das.mat'),'S');
 end
 
 function rows = addrow(rows,e,c,m,a,d,kind)
+% a, d must be scalars; a missing value becomes NaN so that every numeric column stays numeric.
+a = scalar_or_nan(a,e,c,m); d = scalar_or_nan(d,e,c,m);
 switch kind
     case 'pct',   ch = 100*(d-a)/a; u = '%';
     case 'dB',    ch = d-a;         u = 'dB';
@@ -119,4 +125,10 @@ switch kind
     otherwise,    error('make_summary: unknown kind %s',kind);
 end
 rows(end+1,:) = {e,c,m,a,d,ch,u};
+end
+
+function v = scalar_or_nan(v,e,c,m)
+if isscalar(v) && isnumeric(v), v = double(v); return; end
+warning('make_summary: %s / %s / %s: expected one value, got %d. Stored as NaN.', e, c, m, numel(v));
+v = NaN;
 end

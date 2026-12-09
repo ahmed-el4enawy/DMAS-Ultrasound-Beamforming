@@ -49,6 +49,13 @@ test_stage5        % Stage 5 tests + acceptance check of Stages 1-4
 run_all            % reproduces every result, figure and table (see the header of run_all.m)
 ```
 
+Stage 5 alone (needs the Stage 3 results and the `_fs8` datasets):
+```matlab
+run_stage5             % TGC curves, depth study with and without TGC, validation on unseen targets
+run_elements_contrast  % CNR and contrast ratio for 32, 64, 96, 128 receive channels (Phantom B)
+make_summary           % one table: change of DMAS relative to DAS -> results/stage5/summary_dmas_vs_das.csv
+```
+
 ## Folder structure
 
 | Folder | Content |

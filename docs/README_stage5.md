@@ -40,6 +40,11 @@ run_all                          % everything, in order (see the header of run_a
 | `figures/stage5/` | `tgc_curves`, `depth_amplitude`, `depth_metrics`, `phantomB_tgc`, `speckle_vs_depth`, `tgc_validation`, `elements_contrast` (.png) |
 
 ## Design decisions
+- **Source images of the TGC curves:** the 128-channel DAS and DMAS images of Stage 3 (both on the same 8 fc depth
+  grid, same aperture, apodization and image chain), instead of the 4 fc DAS image of Stage 2, so that both curves
+  come from identical reconstructions. `run_stage5` reads f-number, apodization and filter band from the Stage 3
+  settings, stops if Stage 3 was not run on the 8 fc data, and passes the same settings to `validate_tgc`;
+  `run_elements_contrast` also takes them from Stage 3.
 - **TGC curve:** one per method, from the five on-axis Phantom A targets (10 to 50 mm), normalized to the focal
   depth (30 mm), `g = 1/amplitude`, interpolated smoothly (pchip in dB). It is applied to the linear envelope
   before the normalization and the log compression.

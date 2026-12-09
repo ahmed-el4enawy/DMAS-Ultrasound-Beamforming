@@ -19,7 +19,7 @@ function R = run_stage5(varargin)
 % do not change; the visible effects are the uniform brightness and the peak amplitudes across depth.
 o = struct('validate',true,'dr',60,'tz',[10 20 30 40 50],'speckle_edges',12:4:56);
 for k = 1:2:numel(varargin), o.(varargin{k}) = varargin{k+1}; end
-dr = o.dr; tz = o.tz;
+dr = o.dr; tz = sort(o.tz(:)).';                                  % same (sorted) order as tgc_curve
 
 %% 1. Inputs (Stage 3 reconstructions, 128 channels)
 need = {proj_path('results','stage3','results_dmas_phantomA.mat'), ...
@@ -35,6 +35,11 @@ SB = load(proj_path('results','stage3','results_dmas_phantomB.mat'),'dasB','dmas
 P  = load(proj_path('data','phantomA_clean_fs8.mat'),'param'); param = P.param;
 T  = load(proj_path('data','targets_cysts.mat'),'cysts'); cy = T.cysts;
 fs_img = SA.settings.fs_img; band = SA.settings.band; x = param.xl;
+fnum = SA.settings.fnum; apod = SA.settings.apod;                  % same reconstruction as Stage 3
+if abs(fs_img - param.fs) > 1                                      % Stage 3 must have used the 8 fc data
+    error('run_stage5: Stage 3 images are sampled at %.1f MHz but the 8 fc data at %.1f MHz.', ...
+          fs_img/1e6, param.fs/1e6);
+end
 zA = SA.z; zB = SB.zB;
 rawA = struct('das',SA.das, 'dmas',SA.dmas);                       % DMAS already band-pass filtered
 rawB = struct('das',SB.dasB,'dmas',dmas_filter(SB.dmasB_raw,fs_img,param.fc,band));
@@ -80,10 +85,10 @@ sp.z_mm = zc;
 
 %% 4. Validation on targets that were not used for the fit
 V = [];
-if o.validate, V = validate_tgc(Cdas,Cdmas,'band',band,'dr',dr); end
+if o.validate, V = validate_tgc(Cdas,Cdmas,'band',band,'dr',dr,'fnum',fnum,'apod',apod); end
 
 %% 5. Save
-settings = struct('dr',dr,'tz',tz,'fnum',1.5,'apod','hann','Nch',128,'band',band, ...
+settings = struct('dr',dr,'tz',tz,'fnum',fnum,'apod',apod,'Nch',128,'band',band, ...
                   'speckle_edges',o.speckle_edges,'note','TGC fitted on Phantom A on-axis targets');
 dip = struct('without_TGC',dip0,'with_TGC',dip1);
 save(out_path('results','stage5','results_depth.mat'),'Cdas','Cdmas','TA','TB','dip','sp','V','settings');
@@ -156,10 +161,11 @@ end
 
 function fig_depth_amplitude(TA,tz)
 c = plot_colors(); fig = figure('Position',[100 100 700 420]); hold on
+[~,iref] = min(abs(tz-30));                                        % reference = target at the focus
 for m = ["DAS" "DMAS"]
     col = c.(lower(char(m)));
     for t = [false true]
-        sel = TA.Method==m & TA.TGC==t; y = TA.Peak_dB(sel); y = y - y(tz==30);
+        sel = TA.Method==m & TA.TGC==t; y = TA.Peak_dB(sel); y = y - y(iref);
         if t, plot(tz,y,'--s','Color',col,'LineWidth',1.3,'DisplayName',m + " + TGC");
         else, plot(tz,y,'-o','Color',col,'LineWidth',1.3,'DisplayName',char(m)); end
     end

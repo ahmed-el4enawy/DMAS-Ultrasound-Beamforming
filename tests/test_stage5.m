@@ -40,7 +40,10 @@ else
     pr = []; xp = []; [pr,xp] = lateral_profile(B.env,B.x_mm,B.z_mm,30,0);
     ok = chk('S1 lateral_profile / fwhm / sidelobe_level / noise_floor', ...
         numel(pr) == numel(xp) && ~isempty(fwhm(xp,pr)) && ~isempty(sidelobe_level(xp,pr)) && isscalar(noise_floor(xp,pr,0)), ok);
-    ok = chk('S3 width_at / sidelobe_level_ml', isequaln(width_at(xp,pr,-6),fwhm(xp,pr)) && ~isempty(sidelobe_level_ml(xp,pr)), ok);
+    % fwhm cuts at exactly half the peak (-6.02 dB), so compare with width_at at -20*log10(2) dB
+    wa = width_at(xp,pr,-20*log10(2)); wf = fwhm(xp,pr);
+    ok = chk('S3 width_at (= fwhm at half peak) / sidelobe_level_ml', ...
+        ((isnan(wa) && isnan(wf)) || abs(wa-wf) < 1e-9) && isscalar(sidelobe_level_ml(xp,pr)), ok);
     % Stage 4
     [inM,bgM] = make_roi(B.x_mm,B.z_mm,0,30,0.5);
     ok = chk('S4 make_roi / cnr / contrast_ratio', any(inM(:)) && any(bgM(:)) && isfinite(cnr(B.env,inM,bgM)) && isfinite(contrast_ratio(B.env,inM,bgM)), ok);
