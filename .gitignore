@@ -15,7 +15,16 @@ data/*_fs8.mat
 *.rar
 
 # ---------------------------------------------------------------------------
+# Documents kept local only (public repository)
+# - docs/paper.pdf: copyrighted IEEE paper (Matrone et al., 2015)
+# - docs/proposals/: team proposals containing student names and IDs
+# ---------------------------------------------------------------------------
+docs/paper.pdf
+docs/proposals/
+
+# ---------------------------------------------------------------------------
 # MATLAB
+# (resources/project/ and *.prj are the MATLAB Project files: keep them tracked)
 # ---------------------------------------------------------------------------
 # Editor backups and autosaves
 *.asv

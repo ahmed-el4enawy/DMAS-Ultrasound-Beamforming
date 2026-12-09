@@ -9,6 +9,9 @@ off-axis and incoherent echoes, which gives a narrower main lobe, lower sidelobe
 contrast. The project simulates raw RF channel data with the MUST toolbox, reconstructs
 images with both beamformers on the same data, and compares them.
 
+> **New here? Read [`START_HERE.md`](START_HERE.md)** (how to start, data files, how to reconstruct an
+> image). The full explanation of the project is in [`docs/STUDY_GUIDE.md`](docs/STUDY_GUIDE.md).
+
 ## Pipeline
 
 ```
@@ -18,75 +21,47 @@ Phantoms  ->  RF channel data  ->  Delays + focusing  ->  DAS / DMAS  ->  Envelo
 ```
 
 Setup: L11-5v linear array (128 elements, 0.3 mm pitch, 7.6 MHz), focused transmit at 30 mm
-with 32 active elements, 91 scan lines, RF sampled at 4·f0 = 30.4 MHz.
+with 32 active elements, 91 scan lines. DMAS uses RF sampled at 8·f0 = 60.8 MHz (`_fs8` datasets).
 
 ## Project status
 
-| Stage | Content | In this repository |
-|-------|---------|--------------------|
-| 1 | Phantoms, RF simulation, noise, resolution metrics | yes |
-| 2 | Delays, DAS, image chain, DAS baseline | yes |
-| 3 | DMAS and its band-pass filter, elements sweep, run time | not added yet |
-| 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | not added yet |
-| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | not added yet |
+| Stage | Content | Status |
+|-------|---------|--------|
+| 1 | Phantoms, RF simulation, noise, resolution metrics | done |
+| 2 | Delays, DAS, image chain, DAS baseline | done |
+| 3 | DMAS and its band-pass filter, comparison with DAS, elements sweep, run time | done |
+| 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | open (`scripts/stage4_contrast_noise/`) |
+| 5 | TGC, depth study, `compute_metrics`, master script `run_all` | open (`scripts/stage5_depth_tgc/`) |
 
-Stages 3 to 5 are added as each stage is handed over. See `README_stage1.md` and
-`README_stage2.md` for the hand-over notes of the stages that are present.
+## Quick start
 
-## Requirements
-
-- MATLAB (developed on R2024b) with the Signal Processing Toolbox (`hilbert`, `butter`, `filtfilt`).
-- The MUST toolbox functions are already included in this repository (see below).
-- The Parallel Computing Toolbox is optional; the simulator uses it when available.
-
-## How to run
-
-Run from the repository root, in this order:
+Requirements: MATLAB (developed on R2024b) with the Signal Processing Toolbox. The MUST toolbox
+is included in `must/`.
 
 ```matlab
-test_metrics          % synthetic tests of FWHM, sidelobe level, lateral profile, add_noise
-test_arrival_time     % checks the echo arrival time and creates data/timing.mat
-make_datasets         % simulates Phantoms A and B, clean and at SNR 30/20/10 dB (slow)
-run_stage2            % DAS images and baseline table -> results_das_baseline.mat
+cd <path to this folder>
+setup_project      % adds must/, src/, scripts/, tests/ to the path
+make_noisy_fs8     % first time only: builds the noisy _fs8 datasets from the clean ones
+test_metrics       % Stage 1 tests
+test_dmas          % Stage 3 tests
 ```
 
-The simulated datasets are **not stored in git** (each file is 45 to 230 MB). They are fully
-reproducible with `make_datasets`, which writes `data/phantom{A,B}_{clean,snr30,snr20,snr10}.mat`.
-The two small files `data/timing.mat` and `data/targets_cysts.mat` are tracked.
+## Folder structure
 
-### Data conventions
+| Folder | Content |
+|--------|---------|
+| `must/` | MUST toolbox by D. Garcia (third party, LGPL-3.0-or-later, unchanged) |
+| `src/` | project functions: `simulation/`, `beamforming/`, `metrics/`, `utils/` |
+| `scripts/` | stage scripts `stage1_data/` ... `stage5_depth_tgc/`, and `report/` |
+| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas` |
+| `data/` | RF datasets (large, **not in git**); only `timing.mat` and `targets_cysts.mat` are tracked |
+| `results/` | saved results of each stage (`stageN/`) |
+| `figures/` | figures of each stage (`stageN/`) and the report figures (`report/`) |
+| `docs/` | stage READMEs, study guide, archive |
+| `resources/`, `Dmas_project.prj` | MATLAB Project files |
 
-- RF data: `samples x channels x scan lines`, with a time vector `t` (seconds).
-- Delayed signals (`delay_channels`): `depth x scan lines x channels`, plus weights `W` of the same size.
-- Images: depth along rows, lateral position along columns, with axes in millimetres.
-- All metric functions take the **linear envelope** (before log compression).
-
-## Repository contents
-
-**Project code (this team)**
-
-| File | Purpose |
-|------|---------|
-| `make_param.m` | Probe and imaging parameters (`param` structure) |
-| `make_phantoms.m` | Phantom A (points, lateral pair) and Phantom B (speckle, two anechoic cysts) |
-| `generate_rf.m` | Focused-transmit RF simulation, one transmit per scan line, all channels kept |
-| `add_noise.m` | White Gaussian noise at a given SNR, fixed seed |
-| `make_datasets.m` | Builds and saves all datasets in `data/` |
-| `delay_channels.m` | Round-trip delays, dynamic receive focusing, aperture weights |
-| `das_beamform.m` | Weighted sum over channels (DAS) |
-| `make_bmode.m` | Hilbert envelope, normalisation, log compression, dynamic range |
-| `lateral_profile.m`, `fwhm.m`, `sidelobe_level.m`, `noise_floor.m` | Point-target metrics |
-| `test_metrics.m`, `test_arrival_time.m` | Validation of the metrics and of the simulation timing |
-| `run_stage2.m` | DAS baseline: images, metric table, checks |
-| `results_das_baseline.mat`, `das_phantomA.png`, `das_phantomB.png`, `phantomB_map.png` | Stage 2 outputs |
-
-**MUST toolbox (third party)**
-
-`simus`, `pfield`, `getparam`, `getpulse`, `txdelay`, `das`, `dasmtx`, `rf2iq`, `bmode`,
-`tgc` and the other functions of the MUST toolbox by Damien Garcia, with its user guide
-(`MUST user guide.pdf`), example data (`LVscat.mat`, `PWI_disk.mat`, `RFsignal@20MHz.mat`)
-and change log (`updates.txt`). MUST is distributed under the LGPL-3.0-or-later; the licence
-text is in `COPYING.LESSER.txt`. Website: <https://www.biomecardio.com/MUST>.
+The RF datasets (45 to 230 MB each) are rebuilt with the scripts in `scripts/stage1_data/`
+(`make_datasets`, `make_datasets_fs8`, `make_noisy_fs8`); they are not uploaded to GitHub.
 
 ## References
 
