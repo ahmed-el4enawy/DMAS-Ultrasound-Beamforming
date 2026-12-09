@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Generated datasets
+# Simulated RF channel data (up to ~200 MB each, above GitHub's 100 MB file
+# limit). Fully reproducible: run test_metrics -> test_arrival_time ->
+# make_datasets (see README_stage1.md).
+# The small support files data/timing.mat and data/targets_cysts.mat stay
+# tracked on purpose.
+# ---------------------------------------------------------------------------
+data/phantom*.mat
+
+# ---------------------------------------------------------------------------
+# MATLAB
+# ---------------------------------------------------------------------------
+# Editor backups and autosaves
+*.asv
+*.m~
+*.autosave
+*.mlproj.bak
+
+# Compiled MEX binaries and generated code
+*.mex*
+*.mexw64
+*.mexa64
+*.mexmaci64
+*.mexmaca64
+codegen/
+slprj/
+*_mex.*
+
+# Simulink / live-script caches
+*.slxc
+*.slx.autosave
+*.slx.original
+*.mldatx.autosave
+*.mlx.bak
+.matlab/
+
+# Profiler, diary and temporary output
+diary
+matlab_crash_dump.*
+*.tmp
+*.log
+
+# ---------------------------------------------------------------------------
+# Editors, IDEs and AI tooling
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Operating system
+# ---------------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
