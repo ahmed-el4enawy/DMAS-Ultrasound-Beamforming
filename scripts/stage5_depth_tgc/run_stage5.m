@@ -13,9 +13,7 @@ function R = run_stage5(varargin)
 %   4. Validates the curves on new point targets (15, 25, 35, 45 mm) not used for the fit (validate_tgc).
 %   5. Saves results/stage5/results_depth.mat, CSV tables and figures/stage5/*.png.
 %
-% Needs: run_stage3 (results/stage3/results_dmas_phantom{A,B}.mat) and data/targets_cysts.mat. The validation
-% (default) also needs data/phantomA_clean_fs8.mat; with run_stage5('validate',false) that big file is not
-% needed (the probe parameters are rebuilt with make_param and fs = 8 fc).
+% Needs: run_stage3 (results/stage3/results_dmas_phantom{A,B}.mat) and data/phantomA_clean_fs8.mat.
 % TGC is an addition taken from the discussion of Matrone et al. (2015), not part of the core DAS/DMAS
 % comparison. It multiplies every row (depth) of the envelope by a constant, so widths (FWHM, W20, W40)
 % do not change; the visible effects are the uniform brightness and the peak amplitudes across depth.
@@ -24,10 +22,9 @@ for k = 1:2:numel(varargin), o.(varargin{k}) = varargin{k+1}; end
 dr = o.dr; tz = sort(o.tz(:)).';                                  % same (sorted) order as tgc_curve
 
 %% 1. Inputs (Stage 3 reconstructions, 128 channels)
-f8 = proj_path('data','phantomA_clean_fs8.mat');
 need = {proj_path('results','stage3','results_dmas_phantomA.mat'), ...
-        proj_path('results','stage3','results_dmas_phantomB.mat'), proj_path('data','targets_cysts.mat')};
-if o.validate, need{end+1} = f8; end                               % validation re-simulates with the 8 fc probe
+        proj_path('results','stage3','results_dmas_phantomB.mat'), ...
+        proj_path('data','phantomA_clean_fs8.mat'), proj_path('data','targets_cysts.mat')};
 for k = 1:numel(need)
     if ~exist(need{k},'file')
         error('run_stage5: missing %s. Create the datasets and run run_stage3 first.', need{k});
@@ -35,12 +32,7 @@ for k = 1:numel(need)
 end
 SA = load(proj_path('results','stage3','results_dmas_phantomA.mat'),'das','dmas','z','settings');
 SB = load(proj_path('results','stage3','results_dmas_phantomB.mat'),'dasB','dmasB_raw','zB');
-if exist(f8,'file')
-    P = load(f8,'param'); param = P.param;
-else                                                               % only xl, fc, fs are used without validation
-    param = make_param(); param.fs = 8*param.fc;
-    warning('run_stage5: %s not found, using make_param() with fs = 8 fc (validation is off).', f8);
-end
+P  = load(proj_path('data','phantomA_clean_fs8.mat'),'param'); param = P.param;
 T  = load(proj_path('data','targets_cysts.mat'),'cysts'); cy = T.cysts;
 fs_img = SA.settings.fs_img; band = SA.settings.band; x = param.xl;
 fnum = SA.settings.fnum; apod = SA.settings.apod;                  % same reconstruction as Stage 3
