@@ -30,7 +30,7 @@ with 32 active elements, 91 scan lines. DMAS uses RF sampled at 8·f0 = 60.8 MHz
 | 1 | Phantoms, RF simulation, noise, resolution metrics | done |
 | 2 | Delays, DAS, image chain, DAS baseline | done |
 | 3 | DMAS and its band-pass filter, comparison with DAS, elements sweep, run time | done |
-| 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | open (`scripts/stage4_contrast_noise/`) |
+| 4 | Contrast metrics (CNR, contrast ratio), cyst study, noise sweep | delivered (`scripts/stage4_contrast_noise/`, `results/stage4/`) |
 | 5 | TGC, depth study, `compute_metrics`, master script `run_all` | open (`scripts/stage5_depth_tgc/`) |
 
 ## Quick start
@@ -44,6 +44,7 @@ setup_project      % adds must/, src/, scripts/, tests/ to the path
 make_noisy_fs8     % first time only: builds the noisy _fs8 datasets from the clean ones
 test_metrics       % Stage 1 tests
 test_dmas          % Stage 3 tests
+test_contrast      % Stage 4 tests
 ```
 
 ## Folder structure

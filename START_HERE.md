@@ -1,7 +1,7 @@
 # START HERE: DMAS beamforming project (SBE 4120)
 
 Simulation study: Delay Multiply and Sum (DMAS) vs Delay and Sum (DAS) beamforming,
-MATLAB + MUST toolbox. Stages 1-3 are done; Stages 4-5 are open.
+MATLAB + MUST toolbox. Stages 1-4 are delivered; Stage 5 is open.
 
 Full explanation of the whole project (for the oral discussion): `docs/STUDY_GUIDE.md`.
 
@@ -29,14 +29,15 @@ test_dmas              % Stage 3 tests  -> every line ends in PASS
 | | `dmas_beamform`, `dmas_filter`, `dmas_slow`, `select_channels`, `beamform_phantom` | Member 3 |
 | `src/metrics/` | `fwhm`, `sidelobe_level`, `noise_floor`, `lateral_profile` | Member 1 |
 | | `width_at`, `sidelobe_level_ml` | Member 3 |
+| | `make_roi`, `cnr`, `contrast_ratio` | Member 4 |
 | `src/utils/` | `proj_path`, `out_path` (paths relative to the project root) | - |
 | `scripts/stage1_data/` | `make_datasets` (4 fc), `make_datasets_fs8`, `make_noisy_fs8` (8 fc) | Members 1, 3 |
 | `scripts/stage2_das/` | `run_stage2` (DAS baseline) | Member 2 |
 | `scripts/stage3_dmas/` | `run_stage3`, `time_dmas_vs_das`, `compare_sampling` | Member 3 |
-| `scripts/stage4_contrast_noise/` | **to do**: CNR, CR, speckle statistics, noise sweep | Member 4 |
+| `scripts/stage4_contrast_noise/` | `run_stage4` (CNR, CR, speckle statistics, noise sweep) | Member 4 |
 | `scripts/stage5_depth_tgc/` | **to do**: depth study, TGC, `run_all` | Member 5 |
 | `scripts/report/` | `make_report_figures` (print figures -> `figures/report/`) | Member 3 |
-| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas` | Members 1, 3 |
+| `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas`, `test_contrast` | Members 1, 3, 4 |
 | `data/` | RF datasets (`.mat`, large, not in the code folders) | Members 1, 3 |
 | `results/stageN/` | saved results (`.mat`, `.csv`) of each stage | all |
 | `figures/stageN/` | figures of each stage (`.png`); `figures/report/` = proposal figures | all |

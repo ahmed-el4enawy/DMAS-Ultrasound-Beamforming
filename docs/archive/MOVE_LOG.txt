@@ -86,3 +86,19 @@ README_stage1.md -> docs/
 README_stage2.md -> docs/
 README_stage3.md -> docs/
 report_stage3.md -> docs/archive/
+
+--- Stage 4 (Member 4), placed 2026-12-09 ---
+cnr.m -> src/metrics/
+make_roi.m -> src/metrics/
+contrast_ratio.m -> src/metrics/
+test_contrast.m -> tests/
+run_stage4.m -> scripts/stage4_contrast_noise/   (hard-coded paths replaced by proj_path/out_path)
+README_stage4.md -> docs/
+stage4_metrics_verified.mat -> results/stage4/
+stage4_cyst_images.mat -> results/stage4/
+cyst_images_60_70dB.png -> figures/stage4/
+speckle_histograms.png -> figures/stage4/
+noise_sweep.png -> figures/stage4/
+example_snr10.png -> figures/stage4/
+noise_sweep (1).png : deleted (byte-identical duplicate of noise_sweep.png)
+figure 1.png : not imported (early draft of the cyst images, superseded by cyst_images_60_70dB.png)

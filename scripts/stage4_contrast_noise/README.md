@@ -1,4 +1,4 @@
-# Stage 4 (Member 4): contrast and noise - TO DO
-Put the Stage 4 scripts here (e.g. `make_roi.m`, `run_stage4.m`). Save with
-`out_path('results','stage4',...)` and `out_path('figures','stage4',...)`.
-Tasks and settings: see START_HERE.md section 5 and docs/STUDY_GUIDE.md (section on Member 4).
+# Stage 4 (Member 4): contrast and noise
+`run_stage4.m` is the Stage 4 script. Its functions are in `src/metrics/` (`make_roi`, `cnr`, `contrast_ratio`),
+its test is `tests/test_contrast.m`, and it saves into `results/stage4/` and `figures/stage4/`.
+Hand-over notes: `docs/README_stage4.md`.
