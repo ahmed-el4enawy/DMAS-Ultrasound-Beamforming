@@ -1,4 +1,4 @@
-﻿function run_all(varargin)
+function run_all(varargin)
 % RUN_ALL  Master script: reproduces every result, figure and table of the project with one command.
 %   run_all                       run everything on the existing datasets in data/
 %   run_all('build_data',true)    also simulate the datasets that are missing (slow: ~3 h for the 8 fc data)
@@ -16,6 +16,7 @@
 %              make_report_figures         print-quality report figures      -> figures/report
 %   5. Stage 4  run_stage4                 CNR, CR, speckle, noise sweep     -> results/stage4, figures/stage4
 %   6. Stage 5  run_stage5                 TGC and depth study               -> results/stage5, figures/stage5
+%              run_elements_contrast       CNR, CR vs number of channels     -> results/stage5, figures/stage5
 %              make_summary                DMAS vs DAS change, all metrics   -> results/stage5/summary_dmas_vs_das.csv
 % Every step stops the run with an error if it fails. Settings: f-number 1.5, Hann, 128 channels, 60 dB.
 o = struct('build_data',false,'validate',true,'report_figs',true,'arrival_test',false);
@@ -55,6 +56,7 @@ rec = step(rec,'Stage 3: run time (time_dmas_vs_das)','time_dmas_vs_das');
 if o.report_figs, rec = step(rec,'Report figures (make_report_figures)','make_report_figures'); end
 rec = step(rec,'Stage 4: contrast and noise (run_stage4)','run_stage4');
 rec = step(rec,'Stage 5: TGC and depth study (run_stage5)',sprintf('run_stage5(''validate'',%d)',o.validate));
+rec = step(rec,'Stage 5: elements sweep with contrast (run_elements_contrast)','run_elements_contrast');
 rec = step(rec,'Summary table (make_summary)','make_summary');
 
 %% Done

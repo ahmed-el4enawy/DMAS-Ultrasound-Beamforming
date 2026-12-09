@@ -188,14 +188,15 @@ save_fig(fig,'depth_metrics.png');
 end
 
 function fig_phantomB(BB0,BB1,dr)
-fig = figure('Position',[100 100 900 800]); tiledlayout(2,2,'TileSpacing','compact');
+fig = figure('Position',[100 100 900 800]); tl = tiledlayout(2,2,'TileSpacing','compact');
 items = {BB0.das,'DAS';BB0.dmas,'DMAS';BB1.das,'DAS + TGC';BB1.dmas,'DMAS + TGC'};
 for q = 1:4
     nexttile; B = items{q,1};
     imagesc(B.x_mm,B.z_mm,B.db,[-dr 0]); colormap gray; axis image; title(items{q,2});
     xlabel('x (mm)'); ylabel('z (mm)');
 end
-cb = colorbar; cb.Label.String = 'dB';
+cb = colorbar; cb.Layout.Tile = 'east'; cb.Label.String = 'dB';   % one colorbar for the whole layout
+title(tl,'Phantom B, 128 channels: without and with TGC');
 save_fig(fig,'phantomB_tgc.png');
 end
 

@@ -42,6 +42,20 @@ if exist(f,'file')
     end
 else, warning('make_summary: %s not found (run run_stage3).',f); end
 
+%% Number of receive channels, contrast (Phantom B, run_elements_contrast)
+f = proj_path('results','stage5','results_elements_contrast.mat');
+if exist(f,'file')
+    Q = load(f,'Tc');
+    for n = unique(Q.Tc.N).'
+        for k = unique(Q.Tc.Target).'
+            s = Q.Tc(Q.Tc.N==n & Q.Tc.Target==k,:);
+            e = sprintf('Number of channels (Phantom B, cyst %d)',k); c = sprintf('N = %d',n);
+            rows = addrow(rows,e,c,'CNR',s.CNR(s.Method=="DAS"),s.CNR(s.Method=="DMAS"),'pct');
+            rows = addrow(rows,e,c,'contrast ratio (dB)',s.CR_dB(s.Method=="DAS"),s.CR_dB(s.Method=="DMAS"),'dB');
+        end
+    end
+else, warning('make_summary: %s not found (run run_elements_contrast).',f); end
+
 %% Computational cost
 f = proj_path('results','stage3','results_timing.mat');
 if exist(f,'file')

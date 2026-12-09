@@ -38,7 +38,7 @@ test_dmas              % Stage 3 tests  -> every line ends in PASS
 | `scripts/stage2_das/` | `run_stage2` (DAS baseline) | Member 2 |
 | `scripts/stage3_dmas/` | `run_stage3`, `time_dmas_vs_das`, `compare_sampling` | Member 3 |
 | `scripts/stage4_contrast_noise/` | `run_stage4` (CNR, CR, speckle statistics, noise sweep) | Member 4 |
-| `scripts/stage5_depth_tgc/` | `run_stage5` (depth study, TGC), `validate_tgc`, `make_summary` | Member 5 |
+| `scripts/stage5_depth_tgc/` | `run_stage5` (depth study, TGC), `validate_tgc`, `run_elements_contrast`, `make_summary` | Member 5 |
 | `run_all.m` | master script: datasets, tests, Stages 2-5, report figures, summary | Member 5 |
 | `scripts/report/` | `make_report_figures` (print figures -> `figures/report/`) | Member 3 |
 | `tests/` | `test_metrics`, `test_arrival_time`, `test_dmas`, `test_contrast`, `test_stage5` | Members 1, 3, 4, 5 |
@@ -89,6 +89,7 @@ Delivered: see `docs/README_stage5.md` (how to run, outputs, design decisions).
 ```matlab
 test_stage5       % acceptance check of Stages 1-4 + Stage 5 tests
 run_stage5        % TGC curves (one per method), depth study with and without TGC, validation
+run_elements_contrast % CNR / CR of both cysts for 32-128 channels (Phantom B)
 make_summary      % DMAS vs DAS change for every metric and experiment -> results/stage5/summary_dmas_vs_das.csv
 run_all           % everything in order
 ```
